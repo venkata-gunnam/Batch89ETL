@@ -6,6 +6,7 @@ import io
 from datetime import datetime
 
 def lambda_handler(event, context):
+    print('Hello world!')
     print(event)
     s3_client = boto3.client('s3', region_name='us-east-1')
 
