@@ -1,0 +1,5 @@
+source_bucket = "batch89-v2"
+destination_bucket = "batch89-v2"
+source_folder = "source/"
+destination_folder = "destination/"
+region = "us-east-1"
