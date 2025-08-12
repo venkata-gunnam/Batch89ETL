@@ -5,9 +5,22 @@ Description: >
 
   Sample SAM Template for Batch89ETL
 
+
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    Description: Environment variable to identify the environment (e.g., dev, qa, prod)
+
 Globals:
   Function:
     Timeout: 30
+    Environment:
+      Variables:
+        ENV: !Ref EnvironmentName  # This will take the value from parameter (default: dev)
+        DB_SECRETS: batch89
+
 
 Resources:
   HelloWorldFunction:
