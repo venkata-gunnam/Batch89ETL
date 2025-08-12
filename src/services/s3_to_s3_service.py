@@ -26,7 +26,7 @@ class S3ToS3(ETlAbstract):
     def __init__(self, event):
         logger.info("Initializing S3ToS3 ETL job")
 
-        self.s3_client = boto3.client("s3", region_name=config.region)
+        self.s3_client = boto3.client("s3", region_name=config.region) # create boto3 connection
         self.source_bucket = config.source_bucket
         self.source_key = event["Records"][0]["s3"]["object"]["key"]
         self.file_name = self.source_key.split("/")[-1]
@@ -40,6 +40,7 @@ class S3ToS3(ETlAbstract):
         logger.info(f"Destination folder/key: {self.destination_key}")
 
     def read(self):
+        # Read the data from the s3 bucket
         logger.info("Starting read()")
         try:
             if config.source_folder not in self.source_key:
