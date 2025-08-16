@@ -10,7 +10,7 @@ Description: >
 Parameters:
   EnvironmentName:
     Type: String
-    Default: dev
+    Default: Dev
     Description: Environment variable to identify the environment (e.g., dev, qa, prod)
 
 Globals:
